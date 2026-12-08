@@ -1,0 +1,1106 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google for Edu Mini Challenge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#dceaff,#f4eaff,#fff5df);
+    color: #202124;
+}
+
+.container {
+    max-width: 760px;
+    width: 92%;
+    margin: auto;
+    padding: 35px 0;
+}
+
+.screen {
+    display: none;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px #32467815;
+    animation: appear .4s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.logo {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.blue {color:#4285F4;}
+.red {color:#EA4335;}
+.yellow {color:#FBBC05;}
+.green {color:#34A853;}
+
+.tagline {
+    color:#777;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+h1 {
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+p {
+    line-height:1.7;
+}
+
+.hero-icon {
+    font-size:70px;
+    margin:15px 0;
+    animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% {transform:translateY(-9px);}
+}
+
+.sound-toggle {
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:10;
+    background:white;
+    padding:11px 16px;
+    border-radius:30px;
+    box-shadow:0 4px 15px #00000015;
+}
+
+.features {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+
+.feature {
+    background:#f0f5ff;
+    padding:12px 16px;
+    border-radius:15px;
+    font-size:13px;
+    font-weight:600;
+}
+
+input {
+    width:100%;
+    padding:15px;
+    border:2px solid #e2e7f0;
+    border-radius:13px;
+    font:inherit;
+    outline:none;
+    margin:15px 0;
+}
+
+input:focus {
+    border-color:#4285F4;
+}
+
+button {
+    border:none;
+    border-radius:13px;
+    padding:14px 20px;
+    font:inherit;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover {
+    transform:translateY(-3px);
+}
+
+button:active {
+    transform:scale(.97);
+}
+
+.primary {
+    width:100%;
+    color:white;
+    background:linear-gradient(100deg,#4285F4,#7157e8);
+    box-shadow:0 6px 15px #4285F440;
+}
+
+.secondary {
+    background:#edf1f7;
+    color:#333;
+}
+
+.yellow-btn {
+    width:100%;
+    margin-top:12px;
+    background:#FBBC05;
+    color:#333;
+}
+
+.top-info {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.timer {
+    background:#fff1d6;
+    padding:9px 14px;
+    border-radius:20px;
+    color:#9a6500;
+}
+
+.timer.danger {
+    background:#ffe2e2;
+    color:#d93025;
+    animation:pulse .5s infinite alternate;
+}
+
+@keyframes pulse {
+    to {transform:scale(1.08);}
+}
+
+.progress-bg {
+    height:10px;
+    background:#edf0f5;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress {
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#4285F4,#34A853);
+    transition:.3s;
+}
+
+.question-card {
+    background:linear-gradient(135deg,#eef4ff,#f5efff);
+    padding:25px 20px;
+    border-radius:18px;
+    margin-bottom:20px;
+    text-align:left;
+}
+
+.question {
+    font-size:19px;
+    font-weight:700;
+}
+
+.answers {
+    display:grid;
+    gap:12px;
+}
+
+.answer {
+    width:100%;
+    text-align:left;
+    background:white;
+    border:2px solid #e8ebf1;
+    padding:15px;
+    color:#333;
+}
+
+.answer:hover:not(:disabled) {
+    border-color:#4285F4;
+    background:#f3f7ff;
+}
+
+.answer:disabled {
+    cursor:default;
+    opacity:1;
+}
+
+.correct {
+    background:#d9f5e3 !important;
+    border-color:#34A853 !important;
+}
+
+.wrong {
+    background:#ffe1df !important;
+    border-color:#EA4335 !important;
+}
+
+.feedback {
+    margin-top:15px;
+    font-weight:700;
+    min-height:27px;
+}
+
+.score-circle {
+    width:155px;
+    height:155px;
+    margin:20px auto;
+    border-radius:50%;
+    background:linear-gradient(135deg,#e8f0fe,#e9e1ff);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#4285F4;
+}
+
+.score-circle strong {
+    font-size:43px;
+}
+
+.result-message {
+    margin:15px 0;
+    color:#4285F4;
+}
+
+.button-group {
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+}
+
+.button-group button {
+    flex:1;
+}
+
+.note {
+    font-size:11px;
+    color:#888;
+    margin-top:20px;
+}
+
+/* LEADERBOARD */
+
+.leaderboard {
+    display:grid;
+    gap:10px;
+    margin:20px 0;
+    text-align:left;
+}
+
+.rank {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:14px;
+    border-radius:13px;
+    background:#f5f7fb;
+    animation:appear .5s ease both;
+}
+
+.rank-left {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    min-width:0;
+}
+
+.rank-name {
+    overflow-wrap:anywhere;
+}
+
+.rank-score {
+    font-weight:800;
+    color:#4285F4;
+    white-space:nowrap;
+}
+
+/* PODIUM */
+
+.podium {
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:12px;
+    margin:35px auto 30px;
+    padding:15px 5px 0;
+}
+
+.podium-item {
+    flex:1;
+    max-width:150px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:podiumRise .8s ease both;
+}
+
+.podium-item.first {animation-delay:.35s;}
+.podium-item.second {animation-delay:.1s;}
+.podium-item.third {animation-delay:.6s;}
+
+@keyframes podiumRise {
+    from {opacity:0;transform:translateY(50px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+.podium-crown {
+    font-size:35px;
+    animation:crownFloat 1.5s infinite ease-in-out;
+}
+
+@keyframes crownFloat {
+    50% {transform:translateY(-8px) rotate(5deg);}
+}
+
+.podium-medal {
+    font-size:43px;
+    margin-bottom:5px;
+}
+
+.podium-name {
+    font-size:13px;
+    font-weight:800;
+    max-width:100%;
+    overflow-wrap:anywhere;
+    margin-bottom:5px;
+}
+
+.podium-points {
+    font-size:12px;
+    font-weight:700;
+    color:#4285F4;
+    margin-bottom:10px;
+}
+
+.podium-block {
+    width:100%;
+    border-radius:13px 13px 0 0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:27px;
+    font-weight:800;
+    color:white;
+}
+
+.first .podium-block {
+    height:125px;
+    background:linear-gradient(180deg,#FFD54F,#F9A825);
+}
+
+.second .podium-block {
+    height:90px;
+    background:linear-gradient(180deg,#CFD8DC,#78909C);
+}
+
+.third .podium-block {
+    height:65px;
+    background:linear-gradient(180deg,#E6A06B,#A85C35);
+}
+
+.podium-title {
+    font-size:17px;
+    font-weight:800;
+    margin-top:25px;
+}
+
+.empty {
+    background:#f4f6fa;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    color:#777;
+    line-height:1.8;
+}
+
+.confetti {
+    position:fixed;
+    top:-15px;
+    width:10px;
+    height:15px;
+    z-index:20;
+    pointer-events:none;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform:translateY(110vh) rotate(720deg);
+        opacity:0;
+    }
+}
+
+@media(max-width:500px) {
+    .screen {padding:25px 18px;}
+    h1 {font-size:24px;}
+    .question {font-size:17px;}
+    .button-group {flex-direction:column;}
+    .logo {font-size:42px;}
+    .podium {gap:7px;}
+    .podium-name {font-size:11px;}
+    .podium-points {font-size:10px;}
+    .podium-medal {font-size:34px;}
+    .first .podium-block {height:105px;}
+    .second .podium-block {height:75px;}
+    .third .podium-block {height:55px;}
+}
+</style>
+</head>
+
+<body>
+
+<button class="sound-toggle" id="soundButton" onclick="toggleSound()">
+🔊 Suara ON
+</button>
+
+<div class="container">
+
+<!-- BERANDA -->
+<section id="start" class="screen active">
+
+    <div class="logo">
+        <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span class="blue">g</span><span class="green">l</span><span class="red">e</span>
+    </div>
+
+    <div class="tagline">FOR EDUCATION MINI CHALLENGE</div>
+
+    <div class="hero-icon">🎮</div>
+
+    <h1>Let's Play & Learn!</h1>
+
+    <p>
+        Seberapa kenal kamu dengan Google for Education?
+        Buktikan kemampuanmu dan jadilah juara!
+    </p>
+
+    <div class="features">
+        <div class="feature">📝 10 Pertanyaan</div>
+        <div class="feature">⏱️ 15 Detik</div>
+        <div class="feature">🏆 Leaderboard</div>
+    </div>
+
+    <input id="playerName" type="text"
+        placeholder="Masukkan nama peserta..."
+        maxlength="25">
+
+    <button class="primary" onclick="startQuiz()">
+        🚀 MULAI CHALLENGE
+    </button>
+
+    <button class="yellow-btn" onclick="showLeaderboard()">
+        🏆 LIHAT LEADERBOARD
+    </button>
+
+    <p class="note">Have fun, learn more, and be awesome!</p>
+</section>
+
+
+<!-- KUIS -->
+<section id="quiz" class="screen">
+
+    <div class="top-info">
+        <span id="questionNumber">Soal 1/10</span>
+
+        <span class="timer" id="timerBox">
+            ⏱️ <span id="timer">15</span> detik
+        </span>
+    </div>
+
+    <div class="progress-bg">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div class="question-card">
+        <div style="font-size:30px;margin-bottom:10px;">💡</div>
+        <div class="question" id="questionText"></div>
+    </div>
+
+    <div class="answers" id="answerButtons"></div>
+
+    <div class="feedback" id="feedback"></div>
+
+    <p class="note">Pilih jawaban terbaikmu!</p>
+</section>
+
+
+<!-- HASIL -->
+<section id="result" class="screen">
+
+    <div class="hero-icon">🎉</div>
+
+    <h1>Challenge Completed!</h1>
+
+    <p id="resultName"></p>
+
+    <div class="score-circle">
+        <strong id="finalScore">0</strong>
+        <span>POINTS</span>
+    </div>
+
+    <h2 class="result-message" id="resultMessage"></h2>
+
+    <p id="correctText"></p>
+
+    <div class="button-group">
+        <button class="primary" onclick="restartQuiz()">
+            🔄 Main Lagi
+        </button>
+
+        <button class="secondary" onclick="goHome()">
+            🏠 Beranda
+        </button>
+    </div>
+
+    <button class="yellow-btn" onclick="showLeaderboard()">
+        🏆 LEADERBOARD
+    </button>
+</section>
+
+
+<!-- LEADERBOARD -->
+<section id="leaderboard" class="screen">
+
+    <div class="hero-icon">🏆</div>
+
+    <h1>Leaderboard</h1>
+
+    <p>Top 10 peserta dengan skor tertinggi!</p>
+
+    <div id="podium" class="podium"></div>
+
+    <div class="podium-title">
+        ⭐ Peringkat Peserta
+    </div>
+
+    <div class="leaderboard" id="leaderboardList"></div>
+
+    <button class="primary" onclick="goHome()">
+        🏠 KEMBALI KE BERANDA
+    </button>
+
+    <p class="note">
+        Skor tersimpan pada browser/perangkat ini.
+    </p>
+</section>
+
+</div>
+
+
+<script>
+
+// DATA PERTANYAAN
+
+const questions = [
+{
+    question:"Apa fungsi utama Google Classroom?",
+    answers:["Mengedit foto","Mengelola kegiatan pembelajaran","Memainkan game","Membuat musik"],
+    correct:1
+},
+{
+    question:"Aplikasi Google untuk membuat dokumen adalah...",
+    answers:["Google Maps","Google Photos","Google Docs","Google Meet"],
+    correct:2
+},
+{
+    question:"Google Drive digunakan untuk...",
+    answers:["Menyimpan dan berbagi file","Mengedit video","Membuat game","Mencari lokasi"],
+    correct:0
+},
+{
+    question:"Aplikasi Google untuk rapat online adalah...",
+    answers:["Google Sheets","Google Meet","Google Docs","Google Forms"],
+    correct:1
+},
+{
+    question:"Google Forms dapat digunakan untuk...",
+    answers:["Membuat presentasi","Membuat kuesioner dan kuis","Mengedit foto","Menyimpan video"],
+    correct:1
+},
+{
+    question:"Aplikasi Google untuk mengolah data spreadsheet adalah...",
+    answers:["Google Slides","Google Docs","Google Sheets","Google Meet"],
+    correct:2
+},
+{
+    question:"Apa fungsi Google Slides?",
+    answers:["Membuat presentasi","Mengirim pesan","Menyimpan kontak","Mencari alamat"],
+    correct:0
+},
+{
+    question:"Apa manfaat fitur berbagi di Google Drive?",
+    answers:["Menghapus file","Memungkinkan orang lain mengakses file sesuai izin","Mematikan internet","Mengunci komputer"],
+    correct:1
+},
+{
+    question:"Google Workspace for Education membantu...",
+    answers:["Mempersulit belajar","Mengurangi komunikasi","Mendukung pembelajaran dan kolaborasi","Menghilangkan tugas"],
+    correct:2
+},
+{
+    question:"Manakah contoh kolaborasi menggunakan Google Docs?",
+    answers:["Beberapa orang mengedit dokumen bersama","Mematikan komputer","Menghapus semua dokumen","Tidak membagikan dokumen"],
+    correct:0
+}
+];
+
+
+// SISTEM SUARA
+
+let soundOn = true;
+let audioContext = null;
+
+function initAudio() {
+    if (!audioContext) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) audioContext = new AudioCtx();
+    }
+
+    if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+}
+
+function playTone(frequency,duration,type="sine",volume=.12,delay=0) {
+    if (!soundOn) return;
+
+    initAudio();
+    if (!audioContext) return;
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency,audioContext.currentTime+delay);
+
+    gain.gain.setValueAtTime(volume,audioContext.currentTime+delay);
+    gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+delay+duration);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(audioContext.currentTime+delay);
+    oscillator.stop(audioContext.currentTime+delay+duration);
+}
+
+function playSound(name) {
+    if (!soundOn) return;
+
+    if (name==="start") {
+        playTone(523,.15);
+        playTone(659,.15,"sine",.12,.15);
+        playTone(784,.25,"sine",.12,.30);
+    }
+
+    if (name==="correct") {
+        playTone(660,.12);
+        playTone(880,.2,"sine",.12,.13);
+    }
+
+    if (name==="wrong") {
+        playTone(220,.25,"triangle",.13);
+        playTone(170,.3,"triangle",.13,.18);
+    }
+
+    if (name==="tick") {
+        playTone(800,.06,"sine",.06);
+    }
+
+    if (name==="finish") {
+        playTone(523,.15);
+        playTone(659,.15,"sine",.12,.15);
+        playTone(784,.15,"sine",.12,.30);
+        playTone(1046,.4,"sine",.12,.45);
+    }
+
+    if (name==="click") {
+        playTone(500,.08,"sine",.06);
+    }
+}
+
+function toggleSound() {
+    soundOn = !soundOn;
+
+    document.getElementById("soundButton").textContent =
+        soundOn ? "🔊 Suara ON" : "🔇 Suara OFF";
+
+    if (soundOn) {
+        initAudio();
+        playSound("click");
+    }
+}
+
+
+// VARIABEL GAME
+
+let currentQuestion = 0;
+let score = 0;
+let correct = 0;
+let player = "";
+let timeLeft = 15;
+let timerId = null;
+let answered = false;
+
+
+// NAVIGASI
+
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+function goHome() {
+    clearInterval(timerId);
+    showScreen("start");
+    playSound("click");
+}
+
+
+// MULAI KUIS
+
+function startQuiz() {
+    const name = document.getElementById("playerName").value.trim();
+
+    if (!name) {
+        alert("Masukkan nama peserta terlebih dahulu!");
+        return;
+    }
+
+    initAudio();
+
+    player = name;
+    currentQuestion = 0;
+    score = 0;
+    correct = 0;
+
+    playSound("start");
+    showScreen("quiz");
+    loadQuestion();
+}
+
+
+// TAMPILKAN SOAL
+
+function loadQuestion() {
+    clearInterval(timerId);
+
+    answered = false;
+    timeLeft = 15;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Soal ${currentQuestion+1}/${questions.length}`;
+
+    document.getElementById("timer").textContent = timeLeft;
+    document.getElementById("timerBox").classList.remove("danger");
+
+    document.getElementById("progress").style.width =
+        `${currentQuestion/questions.length*100}%`;
+
+    document.getElementById("questionText").textContent = q.question;
+    document.getElementById("feedback").textContent = "";
+
+    const area = document.getElementById("answerButtons");
+    area.innerHTML = "";
+
+    q.answers.forEach((answer,index) => {
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = String.fromCharCode(65+index)+". "+answer;
+        button.onclick = () => checkAnswer(index,button);
+
+        area.appendChild(button);
+    });
+
+    startTimer();
+}
+
+
+// TIMER
+
+function startTimer() {
+    timerId = setInterval(() => {
+        timeLeft--;
+
+        document.getElementById("timer").textContent = timeLeft;
+
+        if (timeLeft<=5 && timeLeft>0) {
+            document.getElementById("timerBox").classList.add("danger");
+            playSound("tick");
+        }
+
+        if (timeLeft<=0) {
+            clearInterval(timerId);
+            checkAnswer(-1,null);
+        }
+    },1000);
+}
+
+
+// PERIKSA JAWABAN
+
+function checkAnswer(selected,selectedButton) {
+    if (answered) return;
+
+    answered = true;
+    clearInterval(timerId);
+
+    const q = questions[currentQuestion];
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(button => button.disabled=true);
+
+    if (selected===q.correct) {
+        score+=10;
+        correct++;
+
+        selectedButton.classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            "🎉 BENAR! Keren banget!";
+
+        document.getElementById("feedback").style.color="#34A853";
+
+        playSound("correct");
+
+    } else {
+        if (selectedButton) {
+            selectedButton.classList.add("wrong");
+        }
+
+        buttons[q.correct].classList.add("correct");
+
+        document.getElementById("feedback").textContent =
+            selected===-1 ? "⏰ Waktu habis!" : "❌ Belum tepat!";
+
+        document.getElementById("feedback").style.color="#EA4335";
+
+        playSound("wrong");
+    }
+
+    setTimeout(() => {
+        currentQuestion++;
+
+        if (currentQuestion<questions.length) {
+            loadQuestion();
+        } else {
+            showResult();
+        }
+    },1100);
+}
+
+
+// HASIL
+
+function showResult() {
+    clearInterval(timerId);
+
+    document.getElementById("resultName").textContent =
+        "Hebat, "+player+"!";
+
+    document.getElementById("finalScore").textContent=score;
+
+    document.getElementById("correctText").textContent =
+        `Jawaban benar: ${correct} dari ${questions.length} soal`;
+
+    let message;
+
+    if (score>=80) message="🏆 GOOGLE EXPERT! Luar biasa!";
+    else if (score>=60) message="🌟 AMAZING! Kamu hebat!";
+    else if (score>=40) message="👏 GOOD JOB! Terus belajar!";
+    else message="💪 SEMANGAT! Coba lagi!";
+
+    document.getElementById("resultMessage").textContent=message;
+
+    saveScore();
+    showScreen("result");
+    playSound("finish");
+
+    if (score>=60) createConfetti();
+}
+
+
+// CONFETTI
+
+function createConfetti() {
+    const colors=["#4285F4","#EA4335","#FBBC05","#34A853","#a142f4"];
+
+    for (let i=0;i<65;i++) {
+        const piece=document.createElement("div");
+
+        piece.className="confetti";
+        piece.style.left=Math.random()*100+"vw";
+        piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+        piece.style.animationDuration=(2+Math.random()*2)+"s";
+        piece.style.animationDelay=Math.random()*.8+"s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(()=>piece.remove(),5000);
+    }
+}
+
+
+// PENYIMPANAN SKOR
+
+const STORAGE_KEY = "googleEduMiniChallenge_fresh_v1";
+
+function getLeaderboard() {
+    try {
+        const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+        return Array.isArray(data)?data:[];
+    } catch(error) {
+        return [];
+    }
+}
+
+function saveScore() {
+    let board=getLeaderboard();
+
+    board.push({
+        name:player,
+        score:score,
+        correct:correct,
+        date:Date.now()
+    });
+
+    board.sort((a,b)=>b.score-a.score || a.date-b.date);
+    board=board.slice(0,100);
+
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(board));
+}
+
+
+// LEADERBOARD DAN PODIUM
+
+function showLeaderboard() {
+    clearInterval(timerId);
+    showScreen("leaderboard");
+    playSound("click");
+
+    const board=getLeaderboard();
+    const podium=document.getElementById("podium");
+    const list=document.getElementById("leaderboardList");
+
+    podium.innerHTML="";
+    list.innerHTML="";
+
+    // KONDISI BELUM ADA PESERTA
+    if (board.length===0) {
+        podium.innerHTML=`
+            <div class="empty" style="width:100%">
+                <div style="font-size:45px">🏆</div>
+                <strong>Belum Ada Peserta!</strong>
+                <p>Podium juara masih kosong.</p>
+                <p>Jadilah peserta pertama yang mengikuti challenge!</p>
+            </div>
+        `;
+
+        document.querySelector(".podium-title").style.display="none";
+        return;
+    }
+
+    document.querySelector(".podium-title").style.display="block";
+
+    // URUTAN PODIUM: JUARA 2, 1, 3
+    const winners=[
+        {rank:2,className:"second",medal:"🥈"},
+        {rank:1,className:"first",medal:"🥇"},
+        {rank:3,className:"third",medal:"🥉"}
+    ];
+
+    winners.forEach(winner=>{
+        const item=board[winner.rank-1];
+
+        const card=document.createElement("div");
+        card.className="podium-item "+winner.className;
+
+        if (item) {
+            card.innerHTML=`
+                ${winner.rank===1
+                    ? '<div class="podium-crown">👑</div>'
+                    : '<div style="height:35px"></div>'}
+
+                <div class="podium-medal">${winner.medal}</div>
+                <div class="podium-name"></div>
+                <div class="podium-points">${item.score} PTS</div>
+                <div class="podium-block">${winner.rank}</div>
+            `;
+
+            card.querySelector(".podium-name").textContent=item.name;
+
+        } else {
+            card.innerHTML=`
+                <div style="height:35px"></div>
+                <div class="podium-medal">${winner.medal}</div>
+                <div class="podium-name">Belum ada</div>
+                <div class="podium-points">0 PTS</div>
+                <div class="podium-block">${winner.rank}</div>
+            `;
+        }
+
+        podium.appendChild(card);
+    });
+
+    // PERINGKAT 4-10
+    if (board.length>3) {
+        board.slice(3,10).forEach((item,index)=>{
+            const row=document.createElement("div");
+            row.className="rank";
+
+            const left=document.createElement("div");
+            left.className="rank-left";
+
+            const number=document.createElement("strong");
+            number.textContent="#"+(index+4);
+
+            const name=document.createElement("span");
+            name.className="rank-name";
+            name.textContent=item.name;
+
+            const points=document.createElement("span");
+            points.className="rank-score";
+            points.textContent=item.score+" PTS";
+
+            left.append(number,name);
+            row.append(left,points);
+            list.appendChild(row);
+        });
+    }
+}
+
+
+// MAIN LAGI
+
+function restartQuiz() {
+    startQuiz();
+}
+
+</script>
+
+</body>
+</html>
